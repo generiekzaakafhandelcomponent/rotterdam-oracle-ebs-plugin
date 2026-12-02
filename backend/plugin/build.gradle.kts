@@ -20,7 +20,7 @@ val mockitoKotlinVersion: String by project
 val mtlsSslContextVersion: String by project
 val okhttpVersion: String by project
 plugins {
-    id("org.openapi.generator") version "7.13.0"
+    id("org.openapi.generator") version "7.28.0"
 }
 
 dockerCompose {
@@ -47,7 +47,7 @@ dependencies {
     compileOnly("io.github.oshai:kotlin-logging-jvm:$kotlinLoggingVersion")
 
     // Jackson FasterXML
-    compileOnly("com.fasterxml.jackson.module:jackson-module-kotlin")
+    compileOnly("tools.jackson.module:jackson-module-kotlin")
 
     // Apache HTTP Client
     implementation("org.apache.httpcomponents.core5:httpcore5")
@@ -71,15 +71,15 @@ dependencies {
 
     testImplementation("org.mockito.kotlin:mockito-kotlin:$mockitoKotlinVersion")
     testImplementation("com.squareup.okhttp3:mockwebserver:$okhttpVersion")
-    testImplementation("com.fasterxml.jackson.module:jackson-module-kotlin")
+    testImplementation("tools.jackson.module:jackson-module-kotlin")
 }
 
 apply(from = "gradle/publishing.gradle")
 
 openApiGenerate {
     generatorName = "kotlin"
-    inputSpec = "$rootDir/backend/plugin/src/main/resources/opvoeren_api_journaalpost_verkoopfactuur.yaml"
-    outputDir = "${getLayout().buildDirectory.get()}/generated"
+    inputSpec.set(layout.projectDirectory.file("src/main/resources/opvoeren_api_journaalpost_verkoopfactuur.yaml"))
+    outputDir.set(layout.buildDirectory.dir("generated"))
     packageName = "com.rotterdam.esb.opvoeren"
     generateApiDocumentation = false
     generateApiTests = false
@@ -89,7 +89,7 @@ openApiGenerate {
         mapOf(
             "library" to "jvm-spring-restclient",
             "serializationLibrary" to "jackson",
-            "useSpringBoot3" to "true",
+            "useSpringBoot4" to "true",
         )
 }
 

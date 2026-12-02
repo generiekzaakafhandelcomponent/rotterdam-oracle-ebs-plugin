@@ -1,15 +1,12 @@
 package com.ritense.valtimoplugins.rotterdam.oracleebs.plugin
 
 import com.fasterxml.jackson.annotation.JsonInclude
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ArrayNode
-import com.fasterxml.jackson.module.kotlin.convertValue
-import com.fasterxml.jackson.module.kotlin.readValue
 import com.ritense.plugin.annotation.Plugin
 import com.ritense.plugin.annotation.PluginAction
 import com.ritense.plugin.annotation.PluginActionProperty
 import com.ritense.plugin.annotation.PluginProperty
 import com.ritense.processlink.domain.ActivityTypeWithEventName
+import com.ritense.valtimo.contract.json.rebuildWith
 import com.ritense.valtimoplugins.mtlssslcontext.MTlsSslContext
 import com.ritense.valtimoplugins.rotterdam.oracleebs.domain.AdresLocatie
 import com.ritense.valtimoplugins.rotterdam.oracleebs.domain.AdresPostbus
@@ -38,6 +35,10 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.operaton.bpm.engine.delegate.DelegateExecution
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.RestClientResponseException
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ArrayNode
+import tools.jackson.module.kotlin.convertValue
+import tools.jackson.module.kotlin.readValue
 import java.net.URI
 
 @Plugin(
@@ -702,7 +703,11 @@ class OracleEbsPlugin(
         )
 
     private fun objectMapperWithNonAbsentInclusion(objectMapper: ObjectMapper): ObjectMapper =
-        objectMapper.copy().setDefaultPropertyInclusion(JsonInclude.Include.NON_ABSENT)
+        objectMapper.rebuildWith {
+            changeDefaultPropertyInclusion {
+                JsonInclude.Value.construct(JsonInclude.Include.NON_ABSENT, JsonInclude.Include.NON_ABSENT)
+            }
+        }
 
     companion object {
         private val logger = KotlinLogging.logger {}
