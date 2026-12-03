@@ -1,6 +1,5 @@
 package com.ritense.valtimoplugins.rotterdam.oracleebs.plugin
 
-import com.fasterxml.jackson.module.kotlin.treeToValue
 import com.ritense.valtimo.contract.json.MapperSingleton
 import com.ritense.valtimoplugins.mtlssslcontext.MTlsSslContext
 import com.ritense.valtimoplugins.rotterdam.oracleebs.domain.AdresLocatie
@@ -32,6 +31,7 @@ import org.mockito.kotlin.whenever
 import org.operaton.bpm.engine.delegate.DelegateExecution
 import org.springframework.http.HttpMethod
 import org.springframework.http.HttpStatus
+import tools.jackson.module.kotlin.treeToValue
 import java.time.LocalDateTime
 import kotlin.String
 
